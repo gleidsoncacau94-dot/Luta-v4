@@ -1,0 +1,33 @@
+
+name: Gerar video MP4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Preparar projeto
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip projeto_luta_v4.zip -d projeto
+
+      - name: Renderizar MP4
+        run: |
+          cd projeto/luta_v4_project
+          npm install
+          npx remotion render src/index.ts Teste out/luta_v4.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-luta-mp4
+          path: projeto/luta_v4_project/out/luta_v4.mp4
+          
