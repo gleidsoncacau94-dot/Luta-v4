@@ -18,16 +18,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y unzip
-          unzip projeto_luta_v4.zip -d projeto
+          unzip projeto_luta_v5.zip -d projeto
 
       - name: Renderizar MP4
         run: |
           cd projeto/luta_v4_project
           npm install
-          npx remotion render src/index.ts Teste out/luta_v4.mp4
+          npx remotion render src/index.ts Teste out/luta_v5.mp4
 
       - uses: actions/upload-artifact@v4
         with:
-          name: video-luta-mp4
-          path: projeto/luta_v4_project/out/luta_v4.mp4
+          name: video-luta-v5
+          path: projeto/luta_v4_project/out/luta_v5.mp4
           
